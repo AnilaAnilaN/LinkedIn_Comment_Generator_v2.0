@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+  body { width: 340px; background: #fff; color: #1a1a1a; }
+
+  .header {
+    padding: 14px 16px;
+    border-bottom: 1px solid #eee;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .logo {
+    width: 30px; height: 30px; background: #0a66c2;
+    border-radius: 7px; display: flex; align-items: center;
+    justify-content: center; color: white; font-weight: 700; font-size: 13px;
+    flex-shrink: 0;
+  }
+  .header h1 { font-size: 13px; font-weight: 600; }
+  .header p { font-size: 11px; color: #888; margin-top: 1px; }
+
+  .body { padding: 14px 16px; }
+
+  .section { margin-bottom: 14px; }
+  label { font-size: 11px; font-weight: 500; color: #666; display: block; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.03em; }
+
+  textarea {
+    width: 100%; padding: 9px 10px; font-size: 12px; line-height: 1.6;
+    border: 1px solid #ddd; border-radius: 6px; resize: none;
+    color: #1a1a1a; outline: none; font-family: inherit;
+    min-height: 80px;
+  }
+  textarea:focus { border-color: #0a66c2; }
+  textarea::placeholder { color: #aaa; }
+
+  .tone-row { display: flex; gap: 5px; flex-wrap: wrap; }
+  .tone-btn {
+    padding: 4px 11px; font-size: 11px; border-radius: 20px;
+    border: 1px solid #ddd; background: #f5f5f5; cursor: pointer; color: #444;
+  }
+  .tone-btn.active { background: #0a66c2; color: white; border-color: #0a66c2; }
+
+  .main-btn {
+    width: 100%; padding: 10px; font-size: 13px; font-weight: 600;
+    background: #0a66c2; color: white; border: none;
+    border-radius: 8px; cursor: pointer; margin-bottom: 10px;
+  }
+  .main-btn:hover { background: #004182; }
+  .main-btn:disabled { background: #ccc; cursor: not-allowed; }
+
+  .paste-btn {
+    width: 100%; padding: 8px; font-size: 12px; font-weight: 500;
+    background: #f0f7ff; color: #0a66c2; border: 1px solid #b0ccf0;
+    border-radius: 8px; cursor: pointer; margin-bottom: 14px;
+  }
+  .paste-btn:hover { background: #deeeff; }
+
+  .result { display: none; }
+  .result textarea { min-height: 90px; border-color: #b0ccf0; background: #f7fbff; }
+
+  .copy-btn {
+    width: 100%; padding: 8px; font-size: 12px; font-weight: 600;
+    background: #057642; color: white; border: none;
+    border-radius: 6px; cursor: pointer; margin-top: 7px;
+  }
+  .copy-btn:hover { background: #046034; }
+
+  .status { font-size: 11px; padding: 7px 10px; border-radius: 6px; display: none; margin-bottom: 10px; }
+  .status.success { background: #e6f4ea; color: #1a7340; display: block; }
+  .status.error { background: #fdecea; color: #b91c1c; display: block; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="logo">LC</div>
+  <div>
+    <h1>Comment Generator</h1>
+    <p>Paste post → pick tone → generate</p>
+  </div>
+</div>
+
+<div class="body">
+
+  <div class="section">
+    <label>Post text</label>
+    <button class="paste-btn" id="pasteBtn">📋 Paste from clipboard</button>
+    <textarea id="postText" placeholder="Or type / paste the LinkedIn post here..."></textarea>
+  </div>
+
+  <div class="section">
+    <label>Tone</label>
+    <div class="tone-row">
+      <button class="tone-btn active" data-tone="casual">casual</button>
+      <button class="tone-btn" data-tone="witty">witty</button>
+      <button class="tone-btn" data-tone="direct">direct</button>
+      <button class="tone-btn" data-tone="supportive">supportive</button>
+    </div>
+  </div>
+
+  <div class="status" id="status"></div>
+
+  <button class="main-btn" id="generateBtn">Generate comment</button>
+
+  <div class="result" id="result">
+    <label>Generated comment</label>
+    <textarea id="commentOut" spellcheck="true"></textarea>
+    <button class="copy-btn" id="copyBtn">Copy comment</button>
+  </div>
+
+</div>
+<script src="popup.js"></script>
+</body>
+</html>
